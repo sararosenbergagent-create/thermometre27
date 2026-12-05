@@ -88,11 +88,14 @@ footer a{color:#fff}
 <script>
 (function(){
  var deja=false;try{deja=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
- var refus=false;try{refus=localStorage.getItem('instPop_refus')==='1'}catch(e){}
  if(deja)return;
- function fermer(){try{localStorage.setItem('instPop_refus','1')}catch(e){}var d=document.getElementById('instPop');if(d)d.remove()}
+ var cle='instPop_refus_v2';
+ var force=/[?&]installer/.test(location.search);
+ var refus=false;try{refus=localStorage.getItem(cle)==='1'}catch(e){}
+ if(refus&&!force)return;
+ function fermer(){try{localStorage.setItem(cle,'1')}catch(e){}var d=document.getElementById('instPop');if(d)d.remove()}
  function pop(texte,bouton,action,avecNon){
-  if(refus||document.getElementById('instPop'))return null;
+  var vieux=document.getElementById('instPop');if(vieux)vieux.remove();
   var d=document.createElement('div');d.id='instPop';d.setAttribute('role','note');
   d.innerHTML='<p>'+texte+'</p><div class="bt"><button type="button" id="instOui">'+bouton+'</button>'+(avecNon?'<button type="button" id="instNon">Non merci</button>':'')+'</div>';
   document.body.appendChild(d);
@@ -100,13 +103,13 @@ footer a{color:#fff}
   if(avecNon)document.getElementById('instNon').onclick=fermer;
   return d;
  }
- var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- if(ios){
-  setTimeout(function(){pop("Pour l'avoir comme une appli : touche Partager, puis Sur l'écran d'accueil.",'Compris',fermer,false)},3500);
-  return;
- }
+ var p=null, ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ var secours=setTimeout(function(){
+  if(p)return;
+  pop(ios?"Pour l'avoir comme une appli : touche Partager, puis Sur l'écran d'accueil.":"Dans le menu du navigateur, choisis Installer l'application.",'Compris',fermer,false);
+ }, 3500);
  window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault();
+  e.preventDefault();p=e;clearTimeout(secours);
   pop("Installer Gluckomètre sur l'écran d'accueil ?",'Installer',function(){
    try{e.prompt()}catch(_){}
    try{e.userChoice.then(fermer)}catch(_){fermer()}

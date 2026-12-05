@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Glucksmannomètre</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#F6F5F0;color:#1a1a1a;min-height:100vh;display:flex;flex-direction:column}
+header{background:#F90290;border-bottom:4px solid #00329E;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header img{height:44px;background:#fff;padding:3px;transform:rotate(-4deg)}
+h1,h2,.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+h1{font-size:24px}
+main{flex:1;padding:18px 16px;max-width:520px;width:100%;margin:0 auto}
+.carte{background:#fff;border-radius:14px;box-shadow:0 6px 0 #F90290;padding:20px;margin-bottom:18px}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:#00329E;font-weight:700;margin-bottom:8px}
+.barre{height:8px;background:#e6e1ea;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.barre div{height:100%;background:#00329E;transition:width .2s}
+.theme{display:inline-block;background:#00329E;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;margin-bottom:10px;text-transform:uppercase}
+.consigne{font-size:13px;color:#666;margin-bottom:6px}
+.idee{font-size:21px;line-height:1.35;font-weight:600}
+.src{font-size:12px;color:#777;margin-top:12px}
+.src a{color:#00329E}
+.btns{display:grid;gap:10px}
+.btns button,.gros{font-size:18px;font-weight:700;padding:16px;border-radius:12px;border:3px solid #00329E;background:#fff;color:#00329E;cursor:pointer}
+.btns button:active{transform:scale(.98)}
+.b0{border-color:#9aa3b5!important;color:#555!important}
+.b3{background:#F90290!important;border-color:#F90290!important;color:#fff!important}
+.b2{background:#fde3f1!important;border-color:#F90290!important;color:#b0006a!important}
+.gros{width:100%;background:#00329E;color:#fff;margin-top:10px}
+.lien{background:none;border:none;color:#00329E;text-decoration:underline;font-size:15px;margin-top:12px;cursor:pointer;display:block}
+.thermo{display:flex;gap:18px;align-items:flex-start;justify-content:center;margin:10px 0 16px}
+.tube{width:46px;height:260px;background:#fff;border:4px solid #00329E;border-radius:23px 23px 0 0;position:relative;overflow:hidden}
+.mercure{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(#F90290,#ff6fbf);height:0;transition:height 1.6s ease-out}
+.boule{width:76px;height:76px;border-radius:50%;background:#F90290;border:4px solid #00329E;margin:-6px auto 0;position:relative}
+.graduations{display:flex;flex-direction:column;justify-content:space-between;height:260px;font-size:13px;color:#00329E;font-weight:700}
+.pct{font-family:Anton,Impact,sans-serif;font-size:64px;color:#F90290;text-align:center;line-height:1}
+.palier{font-family:Anton,Impact,sans-serif;font-size:24px;text-transform:uppercase;text-align:center;color:#00329E;margin-top:6px}
+.verdict{text-align:center;font-size:17px;margin-top:8px;line-height:1.4}
+footer{font-size:12px;color:#666;text-align:center;padding:14px}
+footer a{color:#00329E}
+.cache{display:none}
+</style></head><body>
+<header><img src="logo.png" alt=""><h1>Glucksmannomètre</h1></header>
+<main>
+ <section id="accueil">
+  <div class="carte">
+   <h2 style="color:#00329E;font-size:24px;margin-bottom:10px">Insoumis, es-tu un peu Glucksmann ?</h2>
+   <p style="font-size:17px;line-height:1.45">Tu lis à voix haute 15 idées de Raphaël Glucksmann. Ton invité réagit. Tu tapes sa réponse. À la fin, le thermomètre dit la vérité. Et la vérité, à Noël, ça pique.</p>
+  </div>
+  <button class="gros" onclick="demarrer()">C'est parti</button>
+ </section>
+
+ <section id="jeu" class="cache">
+  <div class="prog"><span id="num"></span><span>15 idées</span></div>
+  <div class="barre"><div id="bar"></div></div>
+  <div class="carte">
+   <span class="theme" id="theme"></span>
+   <p class="consigne">À lire à voix haute : « Raphaël Glucksmann propose... »</p>
+   <p class="idee" id="idee"></p>
+   <p class="src">Source : <a id="src" target="_blank" rel="noopener"></a></p>
+  </div>
+  <div class="btns">
+   <button class="b3" onclick="repondre(3)">Tout à fait d'accord</button>
+   <button class="b2" onclick="repondre(2)">Plutôt d'accord</button>
+   <button onclick="repondre(1)">Plutôt pas d'accord</button>
+   <button class="b0" onclick="repondre(0)">Pas d'accord</button>
+  </div>
+  <button class="lien" id="retour" onclick="precedent()">← Revenir à l'idée précédente</button>
+ </section>
+
+ <section id="fin" class="cache">
+  <div class="carte">
+   <div class="thermo">
+    <div><div class="tube"><div class="mercure" id="mercure"></div></div><div class="boule"></div></div>
+    <div class="graduations"><span>100 %</span><span>75 %</span><span>50 %</span><span>25 %</span><span>0 %</span></div>
+   </div>
+   <div class="pct" id="pct">0 %</div>
+   <div class="palier" id="palier"></div>
+   <p class="verdict" id="verdict"></p>
+  </div>
+  <button class="gros" onclick="demarrer()">Au suivant !</button>
+  <button class="lien" onclick="partager()">Défier un ami</button>
+  <p id="copie" class="src" style="text-align:center"></p>
+ </section>
+</main>
+<footer>Sources : programme et déclarations de Raphaël Glucksmann, via <a href="https://www.wikiglucksmann.fr" target="_blank" rel="noopener">WikiGlucksmann</a>. Mise à jour : 5 décembre 2026.<br>Aucune réponse n'est enregistrée. Projet bénévole créé par Sara Rosenberg.</footer>
+<script>
+const IDEES=[{"id": 1, "groupe": "rassemble", "theme": "Fiscalité", "texte": "Les plus gros patrimoines paient une contribution exceptionnelle, une fois, pour financer la transition écologique.", "source": "Livret Révolution écologique, p. 9", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 2, "groupe": "rassemble", "theme": "Fiscalité", "texte": "Fin des exonérations fiscales sur le kérosène des vols intérieurs. Jets privés et yachts taxés.", "source": "Livret Révolution écologique, p. 9", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 3, "groupe": "rassemble", "theme": "Salaires", "texte": "Augmenter le SMIC de 100 euros, tout de suite.", "source": "LCI, 14 novembre 2026", "lien": "https://www.wikiglucksmann.fr/actualites/2026-11-14-lci.html"}, {"id": 4, "groupe": "rassemble", "theme": "Immigration", "texte": "Régulariser les 300 000 travailleurs sans-papiers.", "source": "Place publique, 29 octobre 2026", "lien": "https://www.wikiglucksmann.fr/actualites/2026-10-29-place-publique.html"}, {"id": 5, "groupe": "rassemble", "theme": "Jeunesse", "texte": "Les stages de plus de deux mois payés au moins 1 000 euros par mois.", "source": "Message aux stagiaires, 15 octobre 2026", "lien": "https://www.cnews.fr/france/2026-10-15/des-stages-remuneres-1000-euros-par-mois-raphael-glucksmann-promet-que-cette"}, {"id": 6, "groupe": "rassemble", "theme": "Droits", "texte": "Adopter tout de suite une loi intégrale contre les violences sexistes et sexuelles.", "source": "Meeting du 13 juin 2026", "lien": "https://www.wikiglucksmann.fr/programme.html"}, {"id": 7, "groupe": "rassemble", "theme": "Institutions", "texte": "Écrire dans l'article 1 de la Constitution que la République est aussi écologique.", "source": "Livret Révolution écologique, p. 8", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 8, "groupe": "rassemble", "theme": "Pouvoir d'achat", "texte": "Le prix de l'électricité n'augmente pas plus vite que l'inflation.", "source": "Livret Révolution écologique, p. 16", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 9, "groupe": "rassemble", "theme": "Jeunesse", "texte": "Un service civique obligatoire de dix mois pour tous les jeunes. La partie militaire reste volontaire.", "source": "LCP, 26 mai 2026 (livre « Nous avons encore envie »)", "lien": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme"}, {"id": 10, "groupe": "gratte", "theme": "Énergie", "texte": "Prolonger et sécuriser les réacteurs nucléaires existants.", "source": "Livret Révolution écologique, p. 15", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 11, "groupe": "gratte", "theme": "Ukraine", "texte": "Saisir les avoirs russes gelés en Europe pour financer l'aide à l'Ukraine.", "source": "Débat de la primaire, LCI, 23 septembre 2026", "lien": "https://www.youtube.com/watch?v=-o8Bs20Pqrs"}, {"id": 12, "groupe": "gratte", "theme": "Défense", "texte": "Construire une défense européenne autonome, sans compter sur les États-Unis.", "source": "Débat de la primaire, France Télévisions, 1er octobre 2026", "lien": "https://www.youtube.com/watch?v=r7UKzIUNrZE"}, {"id": 13, "groupe": "gratte", "theme": "Europe", "texte": "Supprimer le droit de veto des États dans l'Union européenne.", "source": "LCP, 26 mai 2026", "lien": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme"}, {"id": 14, "groupe": "gratte", "theme": "Retraites", "texte": "Abroger la réforme de 2023 et revenir à 62 ans. Les métiers pénibles partent plus tôt, mais pas de retraite à 60 ans pour tous.", "source": "WikiGlucksmann, position du 4 octobre 2026", "lien": "https://www.wikiglucksmann.fr/questions/quel-candidat-veut-la-retraite-a-60-ans.html"}, {"id": 15, "groupe": "gratte", "theme": "Immigration", "texte": "Une immigration régulée, décidée après une convention citoyenne tirée au sort. Ses propositions passent ensuite au Parlement.", "source": "Livre « Nous avons encore envie », mai 2026", "lien": "https://allary-editions.fr/products/raphael-glucksmann-nous-avons-encore-envie"}];
+const PALIERS=[
+ [0,"Glaçon insoumis","Même la bûche glacée est plus chaude. On en reparle au jour de l'an."],
+ [21,"Tiède au balcon","Tu regardes la social-démocratie de loin, avec des jumelles. C'est un début."],
+ [41,"Bouillon de compromis","La moitié du chemin. Ta tante centriste va adorer."],
+ [61,"Fièvre sociale-démocrate","Attention, ça monte. Pense à prévenir le groupe WhatsApp."],
+ [81,"Raphaël dans l'âme","Tu peux enlever ton badge. On ne dira rien à personne."]
+];
+let ordre=[],i=0,rep=[];
+const $=id=>document.getElementById(id);
+function melange(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function montrer(s){["accueil","jeu","fin"].forEach(x=>$(x).classList.toggle("cache",x!==s));window.scrollTo(0,0)}
+function demarrer(){ordre=melange(IDEES);i=0;rep=[];afficher();montrer("jeu")}
+function afficher(){const d=ordre[i];$("num").textContent="Idée "+(i+1);$("bar").style.width=(i/ordre.length*100)+"%";
+ $("theme").textContent=d.theme;$("idee").textContent=d.texte;$("src").textContent=d.source;$("src").href=d.lien;
+ $("retour").style.visibility=i?"visible":"hidden"}
+function repondre(v){rep[i]=v;i++;if(i<ordre.length)afficher();else finir()}
+function precedent(){if(i>0){i--;afficher()}}
+function score(){return Math.round(rep.reduce((a,b)=>a+b,0)/(3*rep.length)*100)}
+function finir(){const p=score();montrer("fin");$("copie").textContent="";
+ let pal=PALIERS[0];PALIERS.forEach(x=>{if(p>=x[0])pal=x});
+ $("palier").textContent=pal[1];$("verdict").textContent=pal[2];
+ const m=$("mercure");m.style.height="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.height=p+"%"}));
+ let n=0;const t=setInterval(()=>{n=Math.min(p,n+2);$("pct").textContent=n+" %";if(n>=p)clearInterval(t)},30)}
+function partager(){const url=location.href.startsWith("http")?location.href.split("#")[0]:"https://sararosenbergagent-create.github.io/thermometre27/";
+ const txt="J'ai passé le Glucksmannomètre : "+score()+" % de compatibilité. À toi : "+url;
+ if(navigator.share){navigator.share({text:txt}).catch(()=>copier(txt))}else copier(txt)}
+function copier(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("copie").textContent="Lien copié, colle-le où tu veux."}).catch(()=>{$("copie").textContent=t})}
+</script>
+</body></html>

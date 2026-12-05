@@ -70,7 +70,36 @@ footer a{color:#fff}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gluckomètre">
-</head><body>
+</head><body><style>
+#installe{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
+ background:rgba(0,0,0,.28);border-bottom:3px solid rgba(249,2,144,.55);padding:6px 10px}
+#installe.inst-cache{display:none!important}
+#installe span{color:#fff;font-size:12px;font-weight:700;letter-spacing:.2px}
+#btnInstaller{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;font-size:12px;
+ padding:5px 10px;border-radius:8px;border:2px solid #fff;background:#F90290;color:#fff;cursor:pointer;box-shadow:0 3px 0 #a10060}
+#btnInstaller:active{transform:translateY(3px);box-shadow:none}
+#msgInstaller{color:#fff;font-size:11.5px;line-height:1.4;text-align:center;flex-basis:100%;margin:0}
+#msgInstaller[hidden]{display:none}
+</style>
+<div id="installe" class="inst-cache"><span>Sur l'écran d'accueil ?</span><button id="btnInstaller" type="button">Installer</button><p id="msgInstaller" hidden></p></div>
+<script>
+(function(){
+ var z=document.getElementById('installe'),b=document.getElementById('btnInstaller'),m=document.getElementById('msgInstaller'),p=null;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ var deja=false;
+ try{deja=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+ if(deja)return;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;z.classList.remove('inst-cache')});
+ b.addEventListener('click',function(){
+  if(p){p.prompt();p.userChoice.then(function(){z.classList.add('inst-cache')});return}
+  m.textContent=ios?"Touche Partager en bas de Safari, puis Sur l'écran d'accueil.":"Ouvre le menu du navigateur et choisis Installer l'application.";
+  m.hidden=false;
+ });
+ if(ios){z.classList.remove('inst-cache')}
+ window.addEventListener('appinstalled',function(){z.classList.add('inst-cache')});
+})();
+</script>
+
 <header><img src="logo.png" alt=""><span class="logo-txt">Glucksmannomètre</span><button class="son" id="bSon" aria-label="Couper le son">🔊</button></header>
 <main>
  <section id="accueil" class="hero">
@@ -123,8 +152,10 @@ footer a{color:#fff}
   <button class="lien" onclick="partager()">Défier un ami</button>
   <p id="copie"></p>
  </section>
-<audio id="sonMonte" src="montee.mp3" preload="auto"></audio>
-<audio id="sonDescend" src="descente.mp3" preload="auto"></audio>
+<audio id="s3" src="montee_longue.mp3" preload="auto"></audio>
+<audio id="s2" src="montee_courte.mp3" preload="auto"></audio>
+<audio id="s1" src="descente_courte.mp3" preload="auto"></audio>
+<audio id="s0" src="descente_longue.mp3" preload="auto"></audio>
 </main>
 <footer>Sources : programme et déclarations de Raphaël Glucksmann, via <a href="https://www.wikiglucksmann.fr" target="_blank" rel="noopener">WikiGlucksmann</a>. Mise à jour : 5 décembre 2026.<br>Aucune réponse n'est enregistrée. Projet bénévole créé par Sara Rosenberg.</footer>
 
@@ -142,7 +173,7 @@ footer a{color:#fff}
 </defs></svg>
 <script>
 const IDEES=[{"id": 1, "groupe": "rassemble", "theme": "Fiscalité", "texte": "Les plus gros patrimoines paient une contribution exceptionnelle, une fois, pour financer la transition écologique.", "source": "Livret Révolution écologique, p. 9", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 2, "groupe": "rassemble", "theme": "Fiscalité", "texte": "Fin des exonérations fiscales sur le kérosène des vols intérieurs. Jets privés et yachts taxés.", "source": "Livret Révolution écologique, p. 9", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 3, "groupe": "rassemble", "theme": "Salaires", "texte": "Augmenter le SMIC de 100 euros, tout de suite.", "source": "LCI, 14 novembre 2026", "lien": "https://www.wikiglucksmann.fr/actualites/2026-11-14-lci.html"}, {"id": 4, "groupe": "rassemble", "theme": "Immigration", "texte": "Régulariser les 300 000 travailleurs sans-papiers.", "source": "Place publique, 29 octobre 2026", "lien": "https://www.wikiglucksmann.fr/actualites/2026-10-29-place-publique.html"}, {"id": 5, "groupe": "rassemble", "theme": "Jeunesse", "texte": "Les stages de plus de deux mois payés au moins 1 000 euros par mois.", "source": "Message aux stagiaires, 15 octobre 2026", "lien": "https://www.cnews.fr/france/2026-10-15/des-stages-remuneres-1000-euros-par-mois-raphael-glucksmann-promet-que-cette"}, {"id": 6, "groupe": "rassemble", "theme": "Droits", "texte": "Adopter tout de suite une loi intégrale contre les violences sexistes et sexuelles.", "source": "Meeting du 13 juin 2026", "lien": "https://www.wikiglucksmann.fr/programme.html"}, {"id": 7, "groupe": "rassemble", "theme": "Institutions", "texte": "Écrire dans l'article 1 de la Constitution que la République est aussi écologique.", "source": "Livret Révolution écologique, p. 8", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 8, "groupe": "rassemble", "theme": "Pouvoir d'achat", "texte": "Le prix de l'électricité n'augmente pas plus vite que l'inflation.", "source": "Livret Révolution écologique, p. 16", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 9, "groupe": "rassemble", "theme": "Jeunesse", "texte": "Un service civique obligatoire de dix mois pour tous les jeunes. La partie militaire reste volontaire.", "source": "LCP, 26 mai 2026 (livre « Nous avons encore envie »)", "lien": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme"}, {"id": 10, "groupe": "gratte", "theme": "Énergie", "texte": "Prolonger et sécuriser les réacteurs nucléaires existants.", "source": "Livret Révolution écologique, p. 15", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf"}, {"id": 11, "groupe": "gratte", "theme": "Ukraine", "texte": "Saisir les avoirs russes gelés en Europe pour financer l'aide à l'Ukraine.", "source": "Débat de la primaire, LCI, 23 septembre 2026", "lien": "https://www.youtube.com/watch?v=-o8Bs20Pqrs"}, {"id": 12, "groupe": "gratte", "theme": "Défense", "texte": "Construire une défense européenne autonome, sans compter sur les États-Unis.", "source": "Débat de la primaire, France Télévisions, 1er octobre 2026", "lien": "https://www.youtube.com/watch?v=r7UKzIUNrZE"}, {"id": 13, "groupe": "gratte", "theme": "Europe", "texte": "Supprimer le droit de veto des États dans l'Union européenne.", "source": "LCP, 26 mai 2026", "lien": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme"}, {"id": 14, "groupe": "gratte", "theme": "Retraites", "texte": "Abroger la réforme de 2023 et revenir à 62 ans. Les métiers pénibles partent plus tôt, mais pas de retraite à 60 ans pour tous.", "source": "WikiGlucksmann, position du 4 octobre 2026", "lien": "https://www.wikiglucksmann.fr/questions/quel-candidat-veut-la-retraite-a-60-ans.html"}, {"id": 15, "groupe": "gratte", "theme": "Immigration", "texte": "Une immigration régulée, décidée après une convention citoyenne tirée au sort. Ses propositions passent ensuite au Parlement.", "source": "Livre « Nous avons encore envie », mai 2026", "lien": "https://allary-editions.fr/products/raphael-glucksmann-nous-avons-encore-envie"}, {"groupe": "rassemble", "theme": "Fiscalité", "texte": "Taxer davantage les 1 % des plus gros héritages pour augmenter les salaires nets.", "source": "franceinfo, 25 août 2026", "lien": "https://www.franceinfo.fr/replay-radio/le-vrai-du-faux/augmenter-les-salaires-en-taxant-les-plus-gros-heritages-la-proposition-de-raphael-glucksmann-est-elle-realiste_8076284.html", "id": 16}, {"groupe": "rassemble", "theme": "Éducation", "texte": "Abroger Parcoursup et revenir sur la réforme Blanquer du lycée.", "source": "Plan de sortie de crise, 22 octobre 2026", "lien": "https://www.wikiglucksmann.fr/docs/glucks2027-plan-sortie-de-crise-2026-10-22.pdf", "id": 17}, {"groupe": "rassemble", "theme": "Jeunesse", "texte": "Garantir à chaque enfant un séjour en colonie de vacances pendant sa scolarité.", "source": "Déplacement à Rouen, 20 juin 2026", "lien": "https://www.france24.com/fr/info-en-continu/20260620-a-rouen-rapha%C3%ABl-glucksmann-veut-relancer-l-id%C3%A9e-des-colonies-de-vacances-pour-tous", "id": 18}, {"groupe": "gratte", "theme": "Europe", "texte": "Un Buy European Act : les marchés publics européens réservés aux productions européennes.", "source": "BFM TV, 14 novembre 2026", "lien": "https://www.wikiglucksmann.fr/actualites/2026-11-14-bfmtv.html", "id": 19}, {"groupe": "gratte", "theme": "Europe", "texte": "Un grand emprunt européen pour financer la transition écologique.", "source": "Livret Révolution écologique, p. 10", "lien": "https://www.wikiglucksmann.fr/docs/livret_progr_revolution_ecologique_2027_1.pdf", "id": 20}];
-document.getElementById('bSon').addEventListener('click',function(){sonActif=!sonActif;try{localStorage.setItem(CLE_SON,sonActif?'1':'0')}catch(e){}peindreSon();if(sonActif)jouerSon(3)});
+document.getElementById('bSon').addEventListener('click',function(){sonActif=!sonActif;try{localStorage.setItem(CLE_SON,sonActif?'1':'0')}catch(e){}peindreSon()});
 const PALIERS=[
  [0,"Glaçon insoumis","Très peu d'idées en commun avec Raphaël Glucksmann."],
  [21,"Tiède au balcon","Quelques idées en commun avec Raphaël Glucksmann."],
@@ -154,7 +185,7 @@ let ordre=[],i=0,rep=[];
 let sonActif=true;const CLE_SON="glucksonometre_son";
 function chargerSon(){try{const v=localStorage.getItem(CLE_SON);sonActif=(v===null?true:v==="1")}catch(e){sonActif=true}peindreSon()}
 function peindreSon(){const b=document.getElementById("bSon");if(!b)return;b.textContent=sonActif?"🔊":"🔇";b.classList.toggle("off",!sonActif);b.setAttribute("aria-label",sonActif?"Couper le son":"Remettre le son")}
-function jouerSon(v){if(!sonActif)return;const a=document.getElementById(v>=2?"sonMonte":"sonDescend");if(!a)return;try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function jouerSon(v){if(!sonActif)return;const a=document.getElementById("s"+v);if(!a)return;try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
 // graduations du cadran

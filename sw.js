@@ -1,6 +1,6 @@
 // Service worker de Glucksmannomètre. Reseau d'abord, copie gardee pour usage hors ligne.
 const CACHE = "glucksmannomètre-v1";
-const FICHIERS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './descente.mp3', './montee.mp3'];
+const FICHIERS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './descente_courte.mp3', './descente_longue.mp3', './montee_courte.mp3', './montee_longue.mp3'];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

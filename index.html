@@ -47,6 +47,10 @@ main{flex:1;padding:8px 16px 18px;max-width:520px;width:100%;margin:0 auto}
 .t2{background:#ff78c4;box-shadow:0 6px 0 #c4398a}
 .t1{background:#5f86e0;box-shadow:0 6px 0 #2b4ea3}
 .t0{background:#0b1f5c;box-shadow:0 6px 0 #000c2e}
+.choixq{margin-top:22px;font-family:Anton,Impact,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.5px}
+.formules{display:flex;gap:10px}
+.gros.f{flex:1;margin-top:12px;font-size:34px;padding:12px 6px;line-height:1}
+.gros.f small{display:block;font-size:13px;letter-spacing:.5px;margin-top:4px}
 .gros.fin{font-size:19px;padding:11px;margin-top:12px}
 .lien{background:none;border:none;color:#fff;text-decoration:underline;font-size:15px;margin:16px auto 0;cursor:pointer;display:block}
 /* fin */
@@ -123,14 +127,15 @@ footer a{color:#fff}
  <section id="accueil" class="hero">
   <svg class="jauge" viewBox="0 0 320 190" aria-hidden="true"><use href="#cadran"/><g class="aiguille" style="transform:rotate(40deg)"><use href="#aig"/></g><use href="#moyeu"/></svg>
   <h2>Es-tu <span>compatible</span><br>avec les propositions de Glucksmann ?</h2>
-  <div class="intro">Que tu sois convaincu, sceptique ou carrément opposé, fais quand même le test. Tu pourrais être surpris. Et au moins, tu connaîtras les propositions.<br><br>Tu lis à voix haute 35 idées de Raphaël Glucksmann. Ton invité réagit. Tu tapes sa réponse. L'aiguille bouge à chaque idée. À la fin, le thermomètre rend son verdict.</div>
-  <button class="gros" onclick="demarrer()">On prend la température</button>
+  <div class="intro">Que tu sois convaincu, sceptique ou carrément opposé, fais quand même le test. Tu pourrais être surpris. Et au moins, tu connaîtras les propositions.<br><br>Choisis ta formule : 10, 20 ou les 35 idées de Raphaël Glucksmann. Tu les lis à voix haute. Ton invité réagit. Tu tapes sa réponse. L'aiguille bouge à chaque idée. À la fin, le thermomètre rend son verdict.</div>
+  <div class="choixq">On prend la température en combien d'idées ?</div>
+  <div class="formules"><button class="gros f" onclick="demarrer(10)">10<small>express</small></button><button class="gros f" onclick="demarrer(20)">20<small>classique</small></button><button class="gros f" onclick="demarrer(35)">35<small>toutes</small></button></div>
  </section>
 
  <section id="jeu" class="cache">
   <svg class="jauge" viewBox="0 0 320 190" aria-hidden="true"><use href="#cadran"/><g class="aiguille" id="aiguille" style="transform:rotate(-90deg)"><use href="#aig"/></g><use href="#moyeu"/>
    <text id="jaugepct" x="160" y="132" text-anchor="middle" font-family="Anton,Impact" font-size="26" fill="#fff">-</text></svg>
-  <div class="compte"><b id="num"></b><span>sur 20</span></div>
+  <div class="compte"><b id="num"></b><span id="total">sur 20</span></div>
   <div class="carte">
    <span class="theme" id="theme"></span>
    <p class="consigne">À lire : « Raphaël Glucksmann propose... »</p>
@@ -215,9 +220,9 @@ function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.set
  PALIERS.slice().reverse().forEach(p=>{const d=document.createElement("div");d.textContent=p[1];$("paliers").appendChild(d)})})();
 function melange(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function montrer(s){["accueil","jeu","fin"].forEach(x=>$(x).classList.toggle("cache",x!==s));window.scrollTo(0,0)}
-function demarrer(){ordre=melange(IDEES);i=0;rep=[];afficher();montrer("jeu")}
+function demarrer(n){n=Math.min(n||IDEES.length,IDEES.length);const R=melange(IDEES.filter(x=>x.groupe==="rassemble")),G=melange(IDEES.filter(x=>x.groupe!=="rassemble"));const nr=Math.round(n*R.length/IDEES.length);ordre=melange(R.slice(0,nr).concat(G.slice(0,n-nr)));i=0;rep=[];afficher();montrer("jeu")}
 function partiel(){const r=rep.slice(0,i);return r.length?Math.round(r.reduce((a,b)=>a+b,0)/(3*r.length)*100):null}
-function afficher(){const d=ordre[i];$("num").textContent=i+1;
+function afficher(){const d=ordre[i];$("num").textContent=i+1;$("total").textContent="sur "+ordre.length;
  $("theme").textContent=d.theme;$("idee").textContent=d.texte;$("src").textContent=d.source;$("src").href=d.lien;
  $("retour").style.visibility=i?"visible":"hidden";
  const p=partiel();$("aiguille").style.transform="rotate("+(p===null?-90:-90+1.8*p)+"deg)";$("jaugepct").textContent=p===null?"-":p+" %"}
@@ -234,7 +239,7 @@ function finir(){const p=score();montrer("fin");$("copie").textContent="";
   if(k<1)requestAnimationFrame(pas)})(t0);
 }
 function partager(){const url=location.href.startsWith("http")?location.href.split("#")[0]:"https://sararosenbergagent-create.github.io/thermometre27/";
- const txt="J'ai passé le Glucksmannomètre : "+score()+" % de compatibilité. À toi : "+url;
+ const txt="J'ai passé le Glucksmannomètre ("+rep.length+" idées) : "+score()+" % de compatibilité. À toi : "+url;
  if(navigator.share){navigator.share({text:txt}).catch(()=>copier(txt))}else copier(txt)}
 function copier(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("copie").textContent="Lien copié, colle-le où tu veux."}).catch(()=>{$("copie").textContent=t})}
 chargerSon();

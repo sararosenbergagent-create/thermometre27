@@ -93,7 +93,7 @@ footer{font-size:12px;color:rgba(255,255,255,.75);text-align:center;padding:14px
 footer a{color:#fff}
 #copie{color:#fff;text-align:center;font-size:13px;margin-top:8px}
 </style><link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F90290">
+<meta name="theme-color" content="#111111">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -112,6 +112,76 @@ footer a{color:#fff}
 #instPop #instOui{background:#F90290;color:#fff;box-shadow:0 4px 0 #a10060}
 #instPop #instOui:active{transform:translateY(3px);box-shadow:none}
 #instPop #instNon{background:#e8e6e0;color:#5a5a70;box-shadow:0 4px 0 #c9c6bd}
+</style>
+<style id="da-wiki">
+/* DA WikiGlucksmann : couche de style ajoutee par-dessus le style d'origine */
+:root{--rose:#F90290;--jaune:#FFF100;--noir:#111111;--creme:#f8f8f4;--bleu-wiki:#1a6ec7;--cyan:#83FFFF;--nuit:#111111;--bleu:#1a6ec7}
+body{background:var(--creme)!important;color:var(--noir);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.anton{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;text-transform:none;letter-spacing:0}
+header{background:var(--noir);border-bottom:5px solid var(--jaune);padding:10px 60px 10px 16px;justify-content:flex-start;gap:12px}
+header img{transform:none;box-shadow:none;border-radius:10px;height:40px;padding:4px}
+.logo-txt{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;text-transform:none;letter-spacing:0;text-shadow:none;font-size:19px;line-height:1.15}
+.son{border:none;border-radius:999px;background:var(--cyan);box-shadow:none}
+.son:active{transform:translateY(-50%) scale(.95)}
+.son.off{background:#ddd;box-shadow:none}
+main{padding-top:12px}
+/* accueil */
+.hero{color:var(--noir)}
+.hero h2,#accueil h2{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;text-transform:none;letter-spacing:-.3px;line-height:1.15}
+.hero h2 span,#accueil h2 span{background:var(--jaune);color:var(--noir);transform:none;box-shadow:none;padding:0 6px;border-radius:4px}
+.intro,#accueil .intro{border:3px solid var(--jaune);border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);color:var(--noir)}
+.choixq,#accueil .choixq{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;text-transform:none;letter-spacing:0}
+.gros{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;text-transform:none;letter-spacing:0;border-radius:999px;border:none;background:var(--noir);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.gros:active,#accueil .gros.f:active{transform:scale(.98);box-shadow:none}
+#accueil .gros.f{box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.gros.f small,#accueil .gros.f small{font-weight:700;letter-spacing:0;color:var(--jaune)}
+/* jauge (degrade froid -> chaud conserve) */
+#cadran path:first-child{fill:var(--noir);stroke:var(--jaune)}
+#cadran text,#jaugepct{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900}
+#cadran text{fill:var(--noir)}
+#arc stop:first-child,#gm stop:first-child{stop-color:#1a6ec7}
+#aig polygon{stroke:var(--rose)}
+.compte{color:var(--noir)}
+.compte b{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;background:var(--noir);color:var(--jaune);border-radius:999px;padding:2px 14px}
+.compte span{opacity:1;color:#444;font-weight:700}
+/* carte */
+.carte{border:3px solid var(--jaune);border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.theme{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;text-transform:none;letter-spacing:0;background:var(--bleu-wiki);color:#fff;border:none;border-radius:999px;transform:none;box-shadow:none;padding:5px 14px;top:-15px}
+.consigne{text-transform:none;letter-spacing:0;color:var(--rose)}
+.idee{color:var(--noir);font-weight:800}
+.plus{background:var(--bleu-wiki);border-radius:999px;padding:8px 14px;box-shadow:none}
+.plus:active{transform:scale(.97)}
+.src a,.boite a{color:var(--bleu-wiki)}
+/* boutons temperature : gradation froid -> chaud conservee */
+.btns button{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;border:none;border-radius:999px;padding:12px 10px;box-shadow:0 4px 12px rgba(0,0,0,.14)!important}
+.btns button:active{transform:scale(.97)}
+.t3{background:#F90290;color:#fff}
+.t2{background:#ff9fd4;color:var(--noir)!important}
+.t1{background:#1a6ec7;color:#fff}
+.t0{background:#0b1f5c;color:#fff}
+.lien{color:var(--bleu-wiki);font-weight:700}
+/* fiche */
+.fond{background:rgba(17,17,17,.7)}
+.boite{border:3px solid var(--jaune);border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.boite h3{color:var(--noir)}
+.boite h4{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;text-transform:none;letter-spacing:0;color:var(--rose)}
+.ferme{border:none;background:var(--noir);color:#fff;border-radius:999px}
+/* fin */
+.fin-titre{color:var(--noir);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;text-transform:none;letter-spacing:0;font-size:22px}
+#graduations line{stroke:var(--noir)}
+.paliers div{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;text-transform:none;color:#888}
+.paliers div.on{background:var(--jaune);color:var(--noir);transform:none;box-shadow:none;border-radius:999px;padding:4px 12px}
+.resultat{border:3px solid var(--jaune);border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.pct{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;text-shadow:none;color:var(--rose)}
+.palier{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;text-transform:none;color:var(--noir)}
+.verdict{color:var(--noir)}
+#copie{color:var(--noir)}
+footer{color:#777}
+footer a{color:var(--bleu-wiki)}
+#instPop{border-color:var(--jaune)!important;box-shadow:0 4px 14px rgba(0,0,0,.15)!important}
+#instPop button{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif!important;font-weight:800;text-transform:none!important;border-radius:999px!important;border:none!important}
+#instPop #instOui{background:var(--noir)!important;color:var(--jaune)!important;box-shadow:none!important}
+#instPop #instNon{box-shadow:none!important}
 </style>
 <script>
 (function(){

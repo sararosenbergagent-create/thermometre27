@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Glucksmannomètre</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
@@ -348,7 +347,7 @@ function finir(){const p=score();montrer("fin");$("copie").textContent="";
   m.setAttribute("height",h);m.setAttribute("y",330-h);$("pct").textContent=Math.round(p*e)+" %";
   if(k<1)requestAnimationFrame(pas)})(t0);
 }
-function partager(){const url=location.href.startsWith("http")?location.href.split("#")[0]:"https://sararosenbergagent-create.github.io/thermometre27/";
+function partager(){const url=location.href.startsWith("http")?location.href.split("#")[0]:"https://jeux.wikiglucksmann.fr/thermometre27/";
  const txt="J'ai passé le Glucksmannomètre ("+rep.length+" idées) : "+score()+" % de compatibilité. À toi : "+url;
  if(navigator.share){navigator.share({text:txt}).catch(()=>copier(txt))}else copier(txt)}
 function copier(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("copie").textContent="Lien copié, colle-le où tu veux."}).catch(()=>{$("copie").textContent=t})}
